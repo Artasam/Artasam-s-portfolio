@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import Lenis from 'lenis';
+import { Preloader } from './components/Preloader';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { TechMarquee } from './components/TechMarquee';
@@ -28,24 +29,28 @@ export default function App() {
       requestAnimationFrame(raf);
     }
 
-    requestAnimationFrame(raf);
+    const frameId = requestAnimationFrame(raf);
 
     return () => {
+      cancelAnimationFrame(frameId);
       lenis.destroy();
     };
   }, []);
 
   return (
-    <div className="bg-[#09090b] min-h-screen selection:bg-rose-600 selection:text-white">
+    <div className="bg-white text-[#134143] min-h-screen selection:bg-[#9be3d6] selection:text-[#134143]">
+      <Preloader />
       <Navbar />
-      <Hero />
-      <TechMarquee />
-      <About />
-      <Projects />
-      <Experience />
-      <Research />
-      <Testimonials />
-      <Contact />
+      <main>
+        <Hero />
+        <TechMarquee />
+        <About />
+        <Testimonials />
+        <Projects />
+        <Experience />
+        <Research />
+        <Contact />
+      </main>
       <Footer />
     </div>
   );

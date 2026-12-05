@@ -1,8 +1,11 @@
 import { motion } from 'motion/react';
 import { Briefcase, Calendar, CheckCircle2, Laptop, Sparkles } from 'lucide-react';
+import { useState } from 'react';
 
 const experiences = [
   {
+    id: '01',
+    shortName: 'FlyRank AI',
     company: 'FlyRank AI',
     role: 'Machine Learning Intern',
     period: 'Jul 2026 – Sep 2026',
@@ -15,6 +18,8 @@ const experiences = [
     ],
   },
   {
+    id: '02',
+    shortName: '10Pearls',
     company: '10Pearls Pakistan',
     role: 'Data Science Intern',
     period: 'Dec 2025 – Feb 2026',
@@ -26,6 +31,8 @@ const experiences = [
     ],
   },
   {
+    id: '03',
+    shortName: 'DAM TECHHUB',
     company: 'DAM TECHHUB',
     role: 'AI/ML Intern',
     period: 'July 2025 – Sept 2025',
@@ -40,6 +47,8 @@ const experiences = [
 
 const virtualExperiences = [
   {
+    id: '04',
+    shortName: 'Tata Group',
     company: 'Tata Group (via Forage)',
     role: 'GenAI Analytics Job Simulation',
     badge: 'Virtual Simulation',
@@ -52,156 +61,245 @@ const virtualExperiences = [
   },
 ];
 
+const dialStations = [
+  { id: '01', label: 'FlyRank AI', role: 'Machine Learning Intern', period: 'Jul – Sep 2026' },
+  { id: '02', label: '10Pearls', role: 'Data Science Intern', period: 'Dec 2025 – Feb 2026' },
+  { id: '03', label: 'DAM TECHHUB', role: 'AI/ML Intern', period: 'Jul – Sep 2025' },
+  { id: '04', label: 'Tata Group', role: 'GenAI Job Simulation', period: '2025 – 2026' },
+];
+
 export function Experience() {
+  const [activeStation, setActiveStation] = useState('01');
+  const currentDial = dialStations.find((s) => s.id === activeStation) ?? dialStations[0];
+
   return (
-    <section id="experience" className="relative py-32 bg-[#09090b]">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="mb-20">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-          >
-            <h2 className="text-xs sm:text-sm font-semibold text-rose-500 tracking-wide mb-3 sm:mb-4">Professional History</h2>
-            <h3 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white leading-tight">
-              Impact Driven <span className="text-zinc-500">Experience.</span>
+    <section
+      id="experience"
+      className="relative py-24 sm:py-32 bg-[#134143] text-[#f3f6f6] overflow-hidden"
+    >
+      {/* PractiScale Concentric Radar Rings */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-44 -translate-x-1/2 w-[780px] h-[780px] rounded-full border border-[#3d7375]/35"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-64 -translate-x-1/2 w-[520px] h-[520px] rounded-full border border-[#3d7375]/30"
+      />
+
+      <div className="max-w-[1264px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
+        {/* Centered Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          viewport={{ once: true }}
+          className="text-center max-w-2xl mx-auto mb-12 sm:mb-16"
+        >
+          <span className="ps-eyebrow text-[#bdd3d3] block mb-3">Professional History</span>
+          <h2 className="ps-section-title text-white">
+            Impact Driven <span className="text-[#9be3d6]">Experience.</span>
+          </h2>
+          <p className="mt-4 text-[16px] text-[#bdd3d3] leading-[1.6]">
+            Select any career milestone on the dial or review every verified engineering role
+            below.
+          </p>
+        </motion.div>
+
+        {/* PractiScale Interactive Central Dial */}
+        <div className="max-w-xl mx-auto mb-16 sm:mb-20">
+          <div className="relative rounded-full aspect-square max-w-[320px] sm:max-w-[360px] mx-auto border border-[#3d7375] bg-[#1c5052]/40 backdrop-blur-sm flex flex-col items-center justify-center p-8 text-center shadow-[0_0_80px_-20px_rgba(155,227,214,0.22)]">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-4 rounded-full border border-[#3d7375]/60"
+            />
+            <span className="ps-eyebrow text-[#9be3d6] mb-2">Career Timeline</span>
+            <div className="font-mono text-sm text-[#f5b041] mb-1">{currentDial.id}</div>
+            <h3 className="font-display font-semibold text-2xl sm:text-3xl text-white tracking-[-0.03em]">
+              {currentDial.label}
             </h3>
-          </motion.div>
-        </div>
+            <p className="text-sm font-semibold text-[#9be3d6] mt-1">{currentDial.role}</p>
+            <p className="font-mono text-xs text-[#bdd3d3] mt-2">{currentDial.period}</p>
 
-        <div className="space-y-12">
-          {experiences.map((exp, index) => (
-            <motion.div
-              key={exp.company}
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              viewport={{ once: true }}
-              className="group relative bg-[#0d0d12] border border-zinc-800 rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-12 hover:border-rose-600/30 transition-all overflow-hidden"
-            >
-              <div className="flex flex-col lg:flex-row gap-8 lg:gap-12">
-                {/* Left - Company Info */}
-                <div className="lg:w-1/3 flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center justify-between gap-3 mb-4 sm:mb-6">
-                      <div className="flex items-center gap-3">
-                        <div className="w-12 h-12 bg-rose-600/10 border border-rose-600/20 rounded-xl flex items-center justify-center text-rose-500 shrink-0">
-                          <Briefcase className="w-6 h-6" />
-                        </div>
-                        <div>
-                          <h4 className="text-lg sm:text-2xl font-bold text-white group-hover:text-rose-500 transition-colors">{exp.company}</h4>
-                          <p className="text-rose-500 font-semibold text-xs tracking-wider mt-1">{exp.role}</p>
-                        </div>
-                      </div>
-                      <span className="text-xl sm:text-2xl font-black font-mono text-zinc-700 group-hover:text-rose-500 transition-colors lg:hidden">
-                        0{index + 1}
-                      </span>
-                    </div>
-
-                    <div className="flex items-center gap-2 text-zinc-400 font-mono text-xs tracking-wider">
-                      <Calendar className="w-4 h-4" />
-                      {exp.period}
-                    </div>
-                  </div>
-
-                  {/* Desktop Index Number */}
-                  <div className="hidden lg:block pt-8">
-                    <span className="text-5xl lg:text-6xl font-black font-mono text-zinc-800/60 group-hover:text-rose-500/30 transition-colors select-none">
-                      0{index + 1}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Right - Achievements */}
-                <div className="lg:w-2/3">
-                  <ul className="space-y-3 sm:space-y-4">
-                    {exp.achievements.map((achievement, i) => (
-                      <li key={i} className="flex items-start gap-3 sm:gap-4 text-zinc-400 group/item">
-                        <CheckCircle2 className="w-4 sm:w-5 h-4 sm:h-5 text-zinc-600 group-hover/item:text-rose-500 transition-colors flex-shrink-0 mt-1" />
-                        <span className="text-sm sm:text-base lg:text-lg leading-relaxed font-medium group-hover/item:text-zinc-200 transition-colors">{achievement}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Virtual Work Experience Subsection */}
-        <div className="mt-16 sm:mt-24 pt-12 sm:pt-16 border-t border-zinc-800/80">
-          <div className="mb-8 sm:mb-12">
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-zinc-900 border border-zinc-800 rounded-full text-xs font-semibold text-rose-500 mb-3">
-              <Sparkles className="w-3.5 h-3.5 text-rose-500" />
-              <span>Virtual Experience Program</span>
+            {/* 4 Interactive Station Buttons */}
+            <div className="mt-6 flex items-center gap-2.5 relative z-10">
+              {dialStations.map((station) => {
+                const isActive = station.id === activeStation;
+                return (
+                  <button
+                    key={station.id}
+                    type="button"
+                    onClick={() => setActiveStation(station.id)}
+                    aria-label={`Select ${station.label}`}
+                    className={`w-[44px] h-[44px] rounded-full font-mono text-xs font-bold transition-all ${
+                      isActive
+                        ? 'bg-[#9be3d6] text-[#134143] shadow-[0_0_20px_rgba(155,227,214,0.45)]'
+                        : 'bg-[#134143] border border-[#3d7375] text-[#bdd3d3] hover:border-[#9be3d6] hover:text-white'
+                    }`}
+                  >
+                    {station.id}
+                  </button>
+                );
+              })}
             </div>
-            <h3 className="text-2xl sm:text-3xl font-bold text-white leading-tight">
-              Virtual Industry <span className="text-zinc-500">Simulations.</span>
-            </h3>
-            <p className="text-zinc-400 text-sm sm:text-base mt-2 max-w-xl">
-              Practical job simulations completing enterprise engineering and analytics scenarios.
-            </p>
           </div>
+        </div>
 
-          <div className="space-y-8">
-            {virtualExperiences.map((exp, index) => (
+        {/* Experience Cards */}
+        <div className="space-y-8">
+          {experiences.map((exp, index) => {
+            const isHighlighted = exp.id === activeStation;
+            return (
               <motion.div
                 key={exp.company}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
+                transition={{ duration: 0.45, delay: index * 0.08 }}
                 viewport={{ once: true }}
-                className="group relative bg-[#0d0d12] border border-zinc-800 rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-12 hover:border-rose-600/30 transition-all overflow-hidden"
+                onMouseEnter={() => setActiveStation(exp.id)}
+                className={`group rounded-[20px] p-6 sm:p-8 lg:p-10 border transition-all ${
+                  isHighlighted
+                    ? 'bg-[#1c5052]/90 border-[#9be3d6]/80 shadow-[0_20px_48px_-24px_rgba(0,0,0,0.45)]'
+                    : 'bg-[#1c5052]/55 border-[#3d7375] hover:border-[#9be3d6]/60'
+                }`}
               >
                 <div className="flex flex-col lg:flex-row gap-8 lg:gap-12">
-                  {/* Left - Info */}
+                  {/* Left - Company Info */}
                   <div className="lg:w-1/3 flex flex-col justify-between">
                     <div>
-                      <div className="flex items-center justify-between gap-3 mb-4 sm:mb-6">
+                      <div className="flex items-center justify-between gap-3 mb-5">
                         <div className="flex items-center gap-3">
-                          <div className="w-12 h-12 bg-rose-600/10 border border-rose-600/20 rounded-xl flex items-center justify-center text-rose-500 shrink-0">
-                            <Laptop className="w-6 h-6" />
+                          <div className="w-12 h-12 bg-[#134143] border border-[#3d7375] rounded-xl flex items-center justify-center text-[#9be3d6] shrink-0">
+                            <Briefcase className="w-5 h-5" />
                           </div>
                           <div>
-                            <h4 className="text-lg sm:text-2xl font-bold text-white group-hover:text-rose-500 transition-colors">{exp.company}</h4>
-                            <p className="text-rose-500 font-semibold text-xs tracking-wider mt-1">{exp.role}</p>
+                            <h3 className="font-display text-xl sm:text-2xl font-semibold text-white group-hover:text-[#9be3d6] transition-colors">
+                              {exp.company}
+                            </h3>
+                            <p className="text-[#9be3d6] font-semibold text-xs tracking-wider uppercase mt-0.5">
+                              {exp.role}
+                            </p>
                           </div>
                         </div>
-                        <span className="px-2.5 py-1 bg-zinc-900 border border-zinc-800 text-xs font-semibold text-zinc-400 rounded-md shrink-0 lg:hidden">
-                          {exp.badge}
+
+                        <span className="font-mono text-xl font-bold text-[#9be3d6]/60 lg:hidden">
+                          {exp.id}
                         </span>
                       </div>
 
-                      <div className="flex items-center gap-2 text-zinc-400 font-mono text-xs tracking-wider">
-                        <Calendar className="w-4 h-4" />
+                      <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#134143] border border-[#3d7375] text-[#bdd3d3] font-mono text-xs">
+                        <Calendar className="w-3.5 h-3.5 text-[#f5b041]" />
                         {exp.period}
                       </div>
                     </div>
 
-                    {/* Desktop Badge */}
                     <div className="hidden lg:block pt-8">
-                      <span className="px-3.5 py-1.5 bg-zinc-900 border border-zinc-800 text-xs font-semibold text-zinc-400 rounded-xl inline-flex items-center gap-2">
-                        <Laptop className="w-4 h-4 text-rose-500" />
-                        {exp.badge}
+                      <span className="text-5xl font-bold font-mono text-[#9be3d6]/25 group-hover:text-[#9be3d6]/60 transition-colors select-none">
+                        {exp.id}
                       </span>
                     </div>
                   </div>
 
                   {/* Right - Achievements */}
                   <div className="lg:w-2/3">
-                    <ul className="space-y-3 sm:space-y-4">
+                    <ul className="space-y-3.5">
                       {exp.achievements.map((achievement, i) => (
-                        <li key={i} className="flex items-start gap-3 sm:gap-4 text-zinc-400 group/item">
-                          <CheckCircle2 className="w-4 sm:w-5 h-4 sm:h-5 text-zinc-600 group-hover/item:text-rose-500 transition-colors flex-shrink-0 mt-1" />
-                          <span className="text-sm sm:text-base lg:text-lg leading-relaxed font-medium group-hover/item:text-zinc-200 transition-colors">{achievement}</span>
+                        <li key={i} className="flex items-start gap-3 text-[#bdd3d3]">
+                          <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 text-[#20bfa8] flex-shrink-0 mt-1" />
+                          <span className="text-[15px] sm:text-[16px] leading-[1.6] text-[#f3f6f6]">
+                            {achievement}
+                          </span>
                         </li>
                       ))}
                     </ul>
                   </div>
                 </div>
               </motion.div>
-            ))}
+            );
+          })}
+        </div>
+
+        {/* Virtual Work Experience Subsection */}
+        <div className="mt-16 sm:mt-24 pt-12 sm:pt-16 border-t border-[#3d7375]">
+          <div className="mb-8 sm:mb-10">
+            <span className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#1c5052] border border-[#3d7375] rounded-full ps-eyebrow text-[#9be3d6] mb-3">
+              <Sparkles className="w-3.5 h-3.5" />
+              Virtual Experience Program
+            </span>
+            <h3 className="ps-section-title text-white">
+              Virtual Industry <span className="text-[#9be3d6]">Simulations.</span>
+            </h3>
+            <p className="text-[#bdd3d3] text-[15px] sm:text-[16px] mt-2 max-w-xl">
+              Practical job simulations completing enterprise engineering and analytics scenarios.
+            </p>
+          </div>
+
+          <div className="space-y-8">
+            {virtualExperiences.map((exp, index) => {
+              const isHighlighted = exp.id === activeStation;
+              return (
+                <motion.div
+                  key={exp.company}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.45, delay: index * 0.08 }}
+                  viewport={{ once: true }}
+                  onMouseEnter={() => setActiveStation(exp.id)}
+                  className={`group rounded-[20px] p-6 sm:p-8 lg:p-10 border transition-all ${
+                    isHighlighted
+                      ? 'bg-[#1c5052]/90 border-[#9be3d6]/80'
+                      : 'bg-[#1c5052]/55 border-[#3d7375] hover:border-[#9be3d6]/60'
+                  }`}
+                >
+                  <div className="flex flex-col lg:flex-row gap-8 lg:gap-12">
+                    <div className="lg:w-1/3 flex flex-col justify-between">
+                      <div>
+                        <div className="flex items-center justify-between gap-3 mb-5">
+                          <div className="flex items-center gap-3">
+                            <div className="w-12 h-12 bg-[#134143] border border-[#3d7375] rounded-xl flex items-center justify-center text-[#9be3d6] shrink-0">
+                              <Laptop className="w-5 h-5" />
+                            </div>
+                            <div>
+                              <h4 className="font-display text-xl sm:text-2xl font-semibold text-white group-hover:text-[#9be3d6] transition-colors">
+                                {exp.company}
+                              </h4>
+                              <p className="text-[#9be3d6] font-semibold text-xs tracking-wider uppercase mt-0.5">
+                                {exp.role}
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#134143] border border-[#3d7375] text-[#bdd3d3] font-mono text-xs">
+                          <Calendar className="w-3.5 h-3.5 text-[#f5b041]" />
+                          {exp.period}
+                        </div>
+                      </div>
+
+                      <div className="pt-6">
+                        <span className="px-3.5 py-1.5 bg-[#134143] border border-[#3d7375] text-xs font-mono text-[#9be3d6] rounded-xl inline-flex items-center gap-2">
+                          <Laptop className="w-3.5 h-3.5" />
+                          {exp.badge}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="lg:w-2/3">
+                      <ul className="space-y-3.5">
+                        {exp.achievements.map((achievement, i) => (
+                          <li key={i} className="flex items-start gap-3 text-[#bdd3d3]">
+                            <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 text-[#20bfa8] flex-shrink-0 mt-1" />
+                            <span className="text-[15px] sm:text-[16px] leading-[1.6] text-[#f3f6f6]">
+                              {achievement}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </div>

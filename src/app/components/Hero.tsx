@@ -1,10 +1,25 @@
-import { motion, useMotionValue, useSpring, useMotionTemplate } from 'motion/react';
-import { Download, Terminal as TerminalIcon, Cpu, Layers, Globe, ArrowRight } from 'lucide-react';
+import { motion } from 'motion/react';
+import {
+  ArrowUpRight,
+  Cpu,
+  Download,
+  Globe,
+  Layers,
+  Terminal as TerminalIcon,
+} from 'lucide-react';
 import { useEffect, useState } from 'react';
-import photo from "../../assets/photo.jpeg";
+import photo from '../../assets/photo.jpeg';
 
-function TypewriterLine({ text, color, delay, onComplete }: { text: string; color: string; delay: number; onComplete?: () => void }) {
-  const [displayText, setDisplayText] = useState("");
+function TypewriterLine({
+  text,
+  color,
+  delay,
+}: {
+  text: string;
+  color: string;
+  delay: number;
+}) {
+  const [displayText, setDisplayText] = useState('');
   const [started, setStarted] = useState(false);
 
   useEffect(() => {
@@ -20,266 +35,251 @@ function TypewriterLine({ text, color, delay, onComplete }: { text: string; colo
       i++;
       if (i > text.length) {
         clearInterval(interval);
-        if (onComplete) onComplete();
       }
-    }, 20);
+    }, 18);
     return () => clearInterval(interval);
-  }, [started, text, onComplete]);
-
-  return <span className={color}>{displayText}{started && displayText.length < text.length && <span className="inline-block w-2 h-4 bg-rose-500 ml-1 translate-y-0.5 animate-pulse" />}</span>;
-}
-
-export function Hero() {
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      mouseX.set(e.clientX);
-      mouseY.set(e.clientY);
-    };
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, [mouseX, mouseY]);
-
-  const springConfig = { damping: 100, stiffness: 400 };
-  const cursorX = useSpring(mouseX, springConfig);
-  const cursorY = useSpring(mouseY, springConfig);
-
-  const terminalLines = [
-    { text: "stack = ['PyTorch', 'TensorFlow', 'LangChain']", color: "text-rose-400" },
-    { text: "ai = init_agentic_ai(model='gpt-4o', tools=True)", color: "text-rose-400" },
-    { text: "deploy(target='mlops-cloud', region='global')", color: "text-rose-400" },
-    { text: "# Artasam.Dev — shipping scalable AI since 2021", color: "text-zinc-500" },
-    { text: "$ status: Ready to build.", color: "text-rose-500" },
-  ];
+  }, [started, text]);
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#09090b]">
-      {/* Background Mesh/Blobs - Simplified for Mobile */}
-      <div className="absolute inset-0 z-0 overflow-hidden">
-        <motion.div
-          animate={{
-            x: [0, 50, 0],
-            y: [0, 30, 0],
-          }}
-          transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-          className="absolute -top-[10%] -left-[10%] w-[70%] sm:w-[50%] h-[70%] sm:h-[50%] bg-rose-900/10 sm:bg-rose-900/20 rounded-full blur-[80px] sm:blur-[120px]"
-        />
-        <motion.div
-          animate={{
-            x: [0, -40, 0],
-            y: [0, 60, 0],
-          }}
-          transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-          className="absolute top-[20%] -right-[10%] w-[60%] sm:w-[40%] h-[60%] sm:h-[40%] bg-rose-600/5 sm:bg-rose-600/10 rounded-full blur-[80px] sm:blur-[120px]"
-        />
-      </div>
+    <span className={color}>
+      {displayText}
+      {started && displayText.length < text.length && (
+        <span className="inline-block w-1.5 h-3.5 bg-[#9be3d6] ml-1 translate-y-0.5 animate-pulse" />
+      )}
+    </span>
+  );
+}
 
-      {/* Interactive Spotlight - Desktop Only for performance */}
-      <div className="hidden lg:block">
-        <motion.div
-          className="pointer-events-none absolute inset-0 z-10 opacity-50"
+const terminalLines = [
+  { text: "stack = ['PyTorch', 'TensorFlow', 'LangChain']", color: 'text-[#9be3d6]' },
+  { text: "ai = init_agentic_ai(model='gpt-4o', tools=True)", color: 'text-[#20bfa8]' },
+  { text: "deploy(target='mlops-cloud', region='global')", color: 'text-[#9be3d6]' },
+  { text: '# Artasam.Dev — shipping scalable AI since 2021', color: 'text-[#bdd3d3]/70' },
+  { text: '$ status: Ready to build.', color: 'text-[#f5b041]' },
+];
+
+export function Hero() {
+  return (
+    <section className="bg-white p-2 sm:p-3 lg:p-4">
+      <div className="relative overflow-hidden rounded-[22px] sm:rounded-[28px] bg-[#134143] text-white min-h-[calc(100svh-1rem)] sm:min-h-[calc(100svh-2rem)] flex flex-col justify-between">
+        {/* PractiScale Radial Emerald/Cyan Glow */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
           style={{
-            background: useMotionTemplate`
-              radial-gradient(
-                650px circle at ${cursorX}px ${cursorY}px,
-                rgba(225, 29, 72, 0.15),
-                transparent 80%
-              )
-            `,
+            background:
+              'radial-gradient(ellipse 62% 58% at 54% 46%, rgba(32, 191, 168, 0.24), rgba(11, 107, 152, 0.14) 50%, transparent 78%)',
           }}
         />
-      </div>
+        {/* Subtle Architectural Grid */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-[0.06]"
+          style={{
+            backgroundImage:
+              'linear-gradient(#9be3d6 1px, transparent 1px), linear-gradient(90deg, #9be3d6 1px, transparent 1px)',
+            backgroundSize: '44px 44px',
+          }}
+        />
 
-      {/* Grid Background */}
-      <div className="absolute inset-0 z-0 opacity-[0.07]"
-        style={{ backgroundImage: 'linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)', backgroundSize: '40px 40px' }}
-      />
-
-      {/* Hero Content */}
-      <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 pt-24 sm:pt-32 pb-16 sm:pb-20 grid lg:grid-cols-2 gap-8 sm:gap-16 items-center">
-        {/* Left Side - Text */}
-        <div className="max-w-2xl">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 mb-6 sm:mb-8 px-3 py-1 bg-rose-600/10 border border-rose-600/20 rounded-full text-rose-500 text-xs font-bold uppercase tracking-widest"
-          >
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-rose-500"></span>
+        <div className="relative z-10 max-w-[1264px] w-full mx-auto px-5 sm:px-8 lg:px-11 pt-20 sm:pt-24 pb-5 sm:pb-7 flex-1 flex flex-col justify-between gap-4 sm:gap-6">
+          {/* PractiScale Hero Topline */}
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#3d7375]/75">
+            <span className="ps-eyebrow text-[#bdd3d3] inline-flex items-center gap-2">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#9be3d6] opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#20bfa8]" />
+              </span>
+              AI/ML Solutions &amp; Engineering
             </span>
-            AI/ML Solutions & Engineering
-          </motion.div>
+            <span className="ps-eyebrow text-[#bdd3d3]">Islamabad · Remote</span>
+          </div>
 
-          <motion.h1
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8 }}
-            className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-black text-white mb-6 sm:mb-8 tracking-tighter leading-[1]"
-          >
-            {["Building", "the", "Future", "of", "AI"].map((word, i) => (
-              <motion.span
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.1, duration: 0.5 }}
-                className={`inline-block mr-4 ${word === "Future" ? "text-rose-600" : ""}`}
-              >
-                {word}
-              </motion.span>
-            ))}
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6, duration: 0.5 }}
-            className="text-base sm:text-lg md:text-xl text-zinc-400 mb-8 sm:mb-10 leading-relaxed max-w-xl"
-          >
-            Specializing in scalable machine learning systems, agentic AI solutions, and end-to-end MLOps pipelines. We deliver enterprise-grade intelligence.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.8, duration: 0.5 }}
-            className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4"
-          >
-            <motion.a
-              href="#projects"
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              className="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 bg-rose-600 text-white font-bold rounded-lg sm:rounded-xl flex items-center justify-center sm:justify-start gap-2 hover:bg-rose-700 transition-all shadow-xl shadow-rose-600/20 min-h-12"
+          {/* 3-Column Editorial Stage */}
+          <div className="grid lg:grid-cols-12 gap-8 lg:gap-6 items-center my-auto py-2">
+            {/* Left Copy */}
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55 }}
+              className="lg:col-span-5"
             >
-              Start a Project <ArrowRight className="w-5 h-5" />
-            </motion.a>
-            <motion.a
-              href="/Artasam_Bin_Rashid_Resume.pdf"
-              download
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              className="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 bg-zinc-900 border border-zinc-800 text-zinc-400 font-bold rounded-lg sm:rounded-xl flex items-center justify-center sm:justify-start gap-2 hover:border-rose-600/50 hover:bg-rose-600/5 hover:text-white transition-all group min-h-12"
-            >
-              <Download className="w-5 h-5 group-hover:text-rose-500 transition-colors" /> <span className="hidden sm:inline">Download Resume</span><span className="sm:hidden">Resume</span>
-            </motion.a>
-            <motion.a
-              href="/Artasam_CV.pdf"
-              download
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              className="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 bg-zinc-900 border border-zinc-800 text-zinc-400 font-bold rounded-lg sm:rounded-xl flex items-center justify-center sm:justify-start gap-2 hover:border-rose-600/50 hover:bg-rose-600/5 hover:text-white transition-all group min-h-12"
-            >
-              <Download className="w-5 h-5 group-hover:text-rose-500 transition-colors" /> <span className="hidden sm:inline">Download CV</span><span className="sm:hidden">CV</span>
-            </motion.a>
-          </motion.div>
+              <h1 className="font-display font-semibold text-[38px] sm:text-[48px] lg:text-[55px] leading-[1.08] tracking-[-0.05em] text-white">
+                Building the <br className="hidden sm:block" />
+                Future of <span className="text-[#9be3d6]">AI.</span>
+              </h1>
 
-          {/* Engineering Capabilities Badge */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1.2 }}
-            className="mt-10 sm:mt-16 pt-6 sm:pt-10 border-t border-zinc-800"
-          >
-            <p className="text-xs font-semibold text-zinc-400 tracking-wide mb-4 sm:mb-6">Core Capabilities</p>
-            <div className="flex flex-col sm:flex-row flex-wrap gap-4 sm:gap-8">
-              {[
-                { icon: <Layers className="w-5 h-5" />, label: "ML Pipelines" },
-                { icon: <Cpu className="w-5 h-5" />, label: "Agentic AI" },
-                { icon: <Globe className="w-5 h-5" />, label: "Scalable Systems" },
-              ].map((cap, i) => (
-                <div key={i} className="flex items-center gap-2 text-zinc-400 group cursor-default">
-                  <div className="p-2 bg-zinc-900 rounded-lg group-hover:bg-rose-600/10 group-hover:text-rose-500 transition-colors">
-                    {cap.icon}
-                  </div>
-                  <span className="text-sm font-semibold">{cap.label}</span>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-        </div>
+              <p className="mt-4 text-[16px] leading-[1.6] text-[#bdd3d3] max-w-[44ch]">
+                Specializing in scalable machine learning systems, agentic AI solutions, and
+                end-to-end MLOps pipelines. Delivering enterprise-grade intelligence.
+              </p>
 
-        {/* Right Side - Terminal UI */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95, x: 20 }}
-          animate={{ opacity: 1, scale: 1, x: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="relative hidden lg:block"
-        >
-          {/* Terminal Window */}
-          <div className="w-full bg-[#0d0d12]/80 backdrop-blur-xl rounded-2xl border border-zinc-800 shadow-2xl overflow-hidden">
-            {/* Terminal Header */}
-            <div className="px-5 py-4 border-b border-zinc-800 flex items-center justify-between bg-zinc-900/50">
-              <div className="flex gap-2">
-                <div className="w-3 h-3 rounded-full bg-rose-500/50" />
-                <div className="w-3 h-3 rounded-full bg-yellow-500/50" />
-                <div className="w-3 h-3 rounded-full bg-green-500/50" />
+              {/* Primary + Resume/CV Actions */}
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <a
+                  href="#projects"
+                  className="ps-action border-[#d6e6e6]/90"
+                >
+                  <span>Start a Project</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
+
+                <a
+                  href="/Artasam_Bin_Rashid_Resume.pdf"
+                  download
+                  className="inline-flex items-center justify-center gap-2 min-h-[52px] px-4 rounded-[12px] bg-[#1c5052]/80 border border-[#3d7375] text-white text-[14px] font-bold hover:border-[#9be3d6] hover:bg-[#265f61] transition-all"
+                >
+                  <Download className="w-4 h-4 text-[#9be3d6]" />
+                  <span>Resume</span>
+                </a>
+
+                <a
+                  href="/Artasam_CV.pdf"
+                  download
+                  className="inline-flex items-center justify-center gap-2 min-h-[52px] px-4 rounded-[12px] bg-[#1c5052]/80 border border-[#3d7375] text-white text-[14px] font-bold hover:border-[#9be3d6] hover:bg-[#265f61] transition-all"
+                >
+                  <Download className="w-4 h-4 text-[#9be3d6]" />
+                  <span>CV</span>
+                </a>
               </div>
-              <div className="flex items-center gap-2 text-zinc-500 text-xs font-mono">
-                <TerminalIcon className="w-3 h-3" />
-                <span>artasam.py — python3</span>
-              </div>
-              <div className="w-12" />
-            </div>
+            </motion.div>
 
-            {/* Terminal Content */}
-            <div className="p-8 font-mono text-sm leading-relaxed min-h-[300px]">
-              {terminalLines.map((line, i) => (
-                <div key={i} className="mb-3 flex gap-3">
-                  <span className="text-zinc-700">{i + 1}</span>
-                  <TypewriterLine
-                    text={line.text}
-                    color={line.color}
-                    delay={1.5 + (i * 1.2)}
+            {/* Center Visual: Portrait + Interactive Terminal */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.65, delay: 0.15 }}
+              className="lg:col-span-5 flex flex-col gap-3"
+            >
+              {/* Engineer Profile Card */}
+              <div className="relative flex items-center gap-4 p-4 rounded-[18px] bg-[#1c5052]/75 backdrop-blur-md border border-[#3d7375] shadow-[0_20px_50px_-24px_rgba(0,0,0,0.55)]">
+                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-[14px] overflow-hidden border-2 border-[#9be3d6] shrink-0 bg-[#0b3035]">
+                  <img
+                    src={photo}
+                    alt="Artasam Bin Rashid"
+                    className="w-full h-full object-cover"
                   />
                 </div>
-              ))}
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: [1, 0, 1] }}
-                transition={{ duration: 1, repeat: Infinity, delay: 8 }}
-                className="inline-block w-2 h-5 bg-rose-500 ml-1 translate-y-1"
-              />
+                <div className="min-w-0">
+                  <span className="ps-eyebrow text-[#9be3d6] block">Expert AI/ML Engineer</span>
+                  <p className="font-display font-semibold text-lg sm:text-xl text-white tracking-[-0.02em] truncate">
+                    Artasam Bin Rashid
+                  </p>
+                  <div className="mt-1.5 flex flex-wrap gap-2">
+                    {[
+                      { icon: Layers, label: 'ML Pipelines' },
+                      { icon: Cpu, label: 'Agentic AI' },
+                      { icon: Globe, label: 'Scalable Systems' },
+                    ].map((cap) => {
+                      const Icon = cap.icon;
+                      return (
+                        <span
+                          key={cap.label}
+                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#134143] border border-[#3d7375] text-[11px] font-medium text-[#bdd3d3]"
+                        >
+                          <Icon className="w-3 h-3 text-[#9be3d6]" />
+                          {cap.label}
+                        </span>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+
+              {/* Signature Terminal Window */}
+              <div className="rounded-[18px] bg-[#0b3035]/90 backdrop-blur-md border border-[#3d7375] shadow-[0_22px_50px_-22px_rgba(0,0,0,0.65)] overflow-hidden">
+                <div className="px-4 py-2.5 border-b border-[#3d7375]/70 flex items-center justify-between bg-[#134143]/70">
+                  <div className="flex gap-1.5">
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#f5b041]/75" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#9be3d6]/75" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#20bfa8]/75" />
+                  </div>
+                  <div className="flex items-center gap-1.5 font-mono text-[11px] text-[#bdd3d3]">
+                    <TerminalIcon className="w-3 h-3 text-[#9be3d6]" />
+                    <span>artasam.py — python3</span>
+                  </div>
+                  <div className="w-8" />
+                </div>
+
+                <div className="p-4 font-mono text-[12px] sm:text-[13px] leading-relaxed min-h-[144px]">
+                  {terminalLines.map((line, i) => (
+                    <div key={i} className="mb-1.5 flex gap-2.5">
+                      <span className="text-[#3d7375] select-none">{i + 1}</span>
+                      <TypewriterLine
+                        text={line.text}
+                        color={line.color}
+                        delay={0.6 + i * 0.9}
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Right Editorial Aside (PractiScale .hero-aside) */}
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.25 }}
+              className="hidden lg:flex lg:col-span-2 flex-col items-end text-right gap-4"
+            >
+              <p className="text-[19px] font-medium leading-[1.35] text-white">
+                ML Pipelines.
+                <br />
+                Agentic AI.
+                <br />
+                Enterprise RAG.
+                <br />
+                MLOps.
+              </p>
+              <div className="w-20 h-px bg-[#3d7375]" />
+              <p className="text-[14px] leading-[1.5] text-[#bdd3d3]">
+                Systems that scale.
+                <br />
+                Intelligence that ships.
+              </p>
+            </motion.div>
+          </div>
+
+          {/* Bottom Bar: Trust Cards (Left) + Scroll Chapter Button (Right) */}
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 pt-4 border-t border-[#3d7375]/60">
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 w-full sm:w-auto">
+              <div className="px-4 py-3 rounded-[13px] bg-[#1c5052]/65 backdrop-blur-md border border-[#3d7375]/80">
+                <div className="font-mono text-[24px] sm:text-[29px] leading-[34px] tracking-[-0.055em] text-[#f5b041] tabular-nums">
+                  ~79M+
+                </div>
+                <div className="text-[12px] sm:text-[13px] leading-[18px] text-white mt-0.5">
+                  Rows audited at FlyRank AI
+                </div>
+              </div>
+
+              <div className="px-4 py-3 rounded-[13px] bg-[#1c5052]/65 backdrop-blur-md border border-[#3d7375]/80">
+                <div className="font-mono text-[24px] sm:text-[29px] leading-[34px] tracking-[-0.055em] text-[#f5b041] tabular-nums">
+                  60+ Days
+                </div>
+                <div className="text-[12px] sm:text-[13px] leading-[18px] text-white mt-0.5">
+                  Autonomous CI/CD uptime
+                </div>
+              </div>
             </div>
-          </div>
 
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1, duration: 0.8 }}
-          whileHover={{ scale: 1.05, rotate: 2 }}
-          className="lg:absolute lg:bottom-12 lg:-right-8 mt-12 lg:mt-0 bg-zinc-900/90 backdrop-blur-md border border-zinc-800 p-4 rounded-2xl shadow-2xl flex items-center gap-4 w-fit mx-auto lg:mx-0 z-30 lg:rotate-1"
-        >
-          <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-rose-600">
-            <img src={photo} alt="Artasam" className="w-full h-full object-cover" loading="lazy" decoding="async" />
+            <a
+              href="#about"
+              className="group self-end grid grid-cols-[minmax(0,1fr)_44px] items-center gap-4 text-right"
+            >
+              <div>
+                <span className="ps-eyebrow text-[#bdd3d3] block">Explore Architecture</span>
+                <span className="text-[15px] font-semibold text-white group-hover:text-[#9be3d6] transition-colors">
+                  Engineering Portfolio
+                </span>
+              </div>
+              <span className="w-[44px] h-[44px] rounded-full border border-[#3d7375] bg-[#1c5052]/60 flex items-center justify-center text-white group-hover:border-[#9be3d6] group-hover:bg-[#9be3d6] group-hover:text-[#134143] transition-all">
+                <ArrowUpRight className="w-4 h-4" />
+              </span>
+            </a>
           </div>
-          <div>
-            <p className="text-sm font-bold text-white leading-tight">Artasam Bin Rashid</p>
-            <p className="text-xs font-semibold text-rose-500 tracking-wider">Expert Engineer</p>
-          </div>
-        </motion.div>
-      </div>
-
-      {/* Scroll Indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 3 }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 hidden md:block z-20"
-      >
-        <div className="flex flex-col items-center gap-2">
-          <span className="text-xs font-medium text-zinc-400 tracking-wider">Scroll</span>
-          <motion.div
-            animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 2, repeat: Infinity }}
-            className="w-1 h-12 bg-gradient-to-b from-rose-600 to-transparent rounded-full"
-          />
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }

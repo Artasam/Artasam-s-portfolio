@@ -1,53 +1,48 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --font-size: 16px;
+  --font-size: 17px;
+  --deep: #134143;
+  --surface: #1c5052;
+  --raised: #265f61;
+  --fog: #f3f6f6;
+  --ink: #134143;
+  --muted-ink: #46565b;
+  --dark-muted: #bdd3d3;
+  --mint: #9be3d6;
+  --growth: #20bfa8;
+  --amber: #f5b041;
+  --link-blue: #0d77a9;
+  --line: #cfd8da;
+  --line-dark: #3d7375;
+  --faq-surface: #cfe6de;
+  --secondary-border: #6f8287;
+
+  /* Shadcn / Tailwind UI tokens */
   --background: #ffffff;
-  --foreground: #09090b;
+  --foreground: #134143;
   --card: #ffffff;
-  --card-foreground: #09090b;
+  --card-foreground: #134143;
   --popover: #ffffff;
-  --popover-foreground: #09090b;
-  --primary: #e11d48;
+  --popover-foreground: #134143;
+  --primary: #0f8272;
   --primary-foreground: #ffffff;
-  --secondary: #f4f4f5;
-  --secondary-foreground: #09090b;
-  --muted: #f4f4f5;
-  --muted-foreground: #71717a;
-  --accent: #f4f4f5;
-  --accent-foreground: #09090b;
+  --secondary: #f3f6f6;
+  --secondary-foreground: #134143;
+  --muted: #f3f6f6;
+  --muted-foreground: #46565b;
+  --accent: #9be3d6;
+  --accent-foreground: #134143;
   --destructive: #ef4444;
   --destructive-foreground: #fafafa;
-  --border: #e4e4e7;
-  --input: #e4e4e7;
+  --border: #cfd8da;
+  --input: #cfd8da;
   --input-background: #ffffff;
-  --switch-background: #e4e4e7;
+  --switch-background: #cfd8da;
   --font-weight-medium: 500;
   --font-weight-normal: 400;
-  --ring: #e11d48;
-  --radius: 0.5rem;
-}
-
-.dark {
-  --background: #09090b;
-  --foreground: #fafafa;
-  --card: #09090b;
-  --card-foreground: #fafafa;
-  --popover: #09090b;
-  --popover-foreground: #fafafa;
-  --primary: #e11d48;
-  --primary-foreground: #ffffff;
-  --secondary: #27272a;
-  --secondary-foreground: #fafafa;
-  --muted: #27272a;
-  --muted-foreground: #a1a1aa;
-  --accent: #27272a;
-  --accent-foreground: #fafafa;
-  --destructive: #ef4444;
-  --destructive-foreground: #fafafa;
-  --border: #27272a;
-  --input: #27272a;
-  --ring: #e11d48;
+  --ring: #0f8272;
+  --radius: 0.75rem;
 }
 
 @theme inline {
@@ -72,23 +67,10 @@
   --color-input-background: var(--input-background);
   --color-switch-background: var(--switch-background);
   --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
 }
 
 @layer base {
@@ -100,68 +82,126 @@
     @apply bg-background text-foreground;
   }
 
-  /**
-  * Default typography styles for HTML elements (h1-h4, p, label, button, input).
-  * These are in @layer base, so Tailwind utility classes (like text-sm, text-lg) automatically override them.
-  */
-
   html {
-    font-size: var(--font-size);
+    font-size: 16px;
   }
 
-  h1 {
-    font-size: var(--text-2xl);
-    font-weight: var(--font-weight-medium);
-    line-height: 1.5;
+  h1, h2, h3 {
+    font-family: var(--font-display);
   }
+}
 
-  h2 {
-    font-size: var(--text-xl);
-    font-weight: var(--font-weight-medium);
-    line-height: 1.5;
-  }
+/* PractiScale Signature Reusable Classes */
+.ps-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
 
-  h3 {
-    font-size: var(--text-lg);
-    font-weight: var(--font-weight-medium);
-    line-height: 1.5;
-  }
+.ps-section-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(28px, min(3.1vw, 4.6svh), 44px);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
 
-  h4 {
-    font-size: var(--text-base);
-    font-weight: var(--font-weight-medium);
-    line-height: 1.5;
-  }
+.ps-card-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(22px, 1.8vw, 28px);
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+}
 
-  label {
-    font-size: var(--text-base);
-    font-weight: var(--font-weight-medium);
-    line-height: 1.5;
-  }
+.ps-action {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 14px 20px;
+  gap: 16px;
+  border-radius: 12px;
+  border: 1px solid #0f8272;
+  background: linear-gradient(90deg, #0f8272, #0b6b98);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 20px;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
 
-  button {
-    font-size: var(--text-base);
-    font-weight: var(--font-weight-medium);
-    line-height: 1.5;
-  }
+.ps-action::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #0d7668, #095f87);
+  opacity: 0;
+  z-index: -1;
+  transition: opacity 0.22s ease;
+}
 
-  input {
-    font-size: var(--text-base);
-    font-weight: var(--font-weight-normal);
-    line-height: 1.5;
-  }
+.ps-action:hover::before {
+  opacity: 1;
+}
 
-  /* Custom animations */
-  @keyframes shimmer {
-    0% {
-      transform: translateX(-100%);
-    }
-    100% {
-      transform: translateX(100%);
-    }
-  }
+.ps-action:hover {
+  box-shadow: 0 10px 26px -10px rgba(15, 130, 114, 0.55);
+}
 
-  .animate-shimmer {
-    animation: shimmer 2s infinite;
+.ps-action-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 14px 20px;
+  gap: 12px;
+  border-radius: 12px;
+  border: 1px solid #6f8287;
+  background: transparent;
+  color: #134143;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 20px;
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+}
+
+.ps-action-secondary:hover {
+  background: rgba(19, 65, 67, 0.06);
+  border-color: #134143;
+}
+
+@keyframes ps-dash-flow {
+  0% {
+    stroke-dashoffset: 600;
   }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.ps-line-travel {
+  stroke-dasharray: 90 510;
+  animation: ps-dash-flow 7s linear infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 2s infinite;
 }

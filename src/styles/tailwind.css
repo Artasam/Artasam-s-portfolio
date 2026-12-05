@@ -4,8 +4,9 @@
 @import 'tw-animate-css';
 
 @theme {
-  --font-family-sans: 'Inter', system-ui, sans-serif;
-  --font-family-display: 'Geist', 'Inter', system-ui, sans-serif;
+  --font-sans: 'Manrope', system-ui, sans-serif;
+  --font-display: 'Sora', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
 }
 
 html {
@@ -13,9 +14,18 @@ html {
 }
 
 body {
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.65;
+  color: #134143;
+  background-color: #ffffff;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  color: #134143;
+  background: #9be3d6;
 }
 
 /* Performance optimization */
@@ -23,26 +33,26 @@ body {
   will-change: transform, opacity;
 }
 
-/* Custom scrollbar */
+/* Custom scrollbar matching PractiScale palette */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #09090b;
+  background: #f3f6f6;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #18181b;
+  background: #265f61;
   border-radius: 10px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #e11d48;
+  background: #134143;
 }
 
 @media (max-width: 640px) {
   ::-webkit-scrollbar {
-    width: 0px; /* Hide scrollbar on mobile for cleaner look */
+    width: 0px;
   }
 }

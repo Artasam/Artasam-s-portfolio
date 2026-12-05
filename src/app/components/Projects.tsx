@@ -1,12 +1,13 @@
 import { motion } from 'motion/react';
-import { ArrowUpRight, Github, ExternalLink, Code2 } from 'lucide-react';
+import { ArrowUpRight, Code2, Github } from 'lucide-react';
 
 const projects = [
   {
     title: 'Phishing & DDoS Detection System',
     category: 'Security • AI • Enterprise',
     year: '2024-25',
-    description: 'Real-time AI-powered system that detects phishing emails and DDoS attacks using VirusTotal, rule-based analysis, and LLM-driven pattern recognition.',
+    description:
+      'Real-time AI-powered system that detects phishing emails and DDoS attacks using VirusTotal, rule-based analysis, and LLM-driven pattern recognition.',
     tags: ['LLMs', 'VirusTotal', 'Security', 'FastAPI'],
     github: 'https://github.com/Artasam/Phising_and_DDOS_Detection_System',
     impact: '98.5% Detection Accuracy',
@@ -15,7 +16,8 @@ const projects = [
     title: 'Rawalpindi Air Quality Index Prediction',
     category: 'MLOps • IoT • Data Science',
     year: '2023-24',
-    description: 'ML-based AQI prediction system using real-time API data, Hopsworks Feature Store, and automated CI/CD pipelines for model retraining.',
+    description:
+      'ML-based AQI prediction system using real-time API data, Hopsworks Feature Store, and automated CI/CD pipelines for model retraining.',
     tags: ['Python', 'Hopsworks', 'CI/CD', 'GitHub Actions'],
     github: 'https://github.com/Artasam/Air_Quality_index',
     impact: 'Real-time Deployment',
@@ -24,7 +26,8 @@ const projects = [
     title: 'AI Virtual Try-On System',
     category: 'Computer Vision • Deep Learning',
     year: '2023',
-    description: 'Deep learning-based virtual try-on system using computer vision to digitally overlay outfits on users with realistic garment fitting.',
+    description:
+      'Deep learning-based virtual try-on system using computer vision to digitally overlay outfits on users with realistic garment fitting.',
     tags: ['OpenCV', 'PyTorch', 'React', 'FastAPI'],
     github: 'https://github.com/Artasam/Outfit-Aura',
     impact: 'Final Year Excellence',
@@ -33,7 +36,8 @@ const projects = [
     title: 'AI Resume Screening & Matching',
     category: 'NLP • Enterprise • HR Tech',
     year: '2024',
-    description: 'Built ML system to predict resume categories and utilized LangChain-generated embeddings for semantic similarity between resumes and job descriptions.',
+    description:
+      'Built ML system to predict resume categories and utilized LangChain-generated embeddings for semantic similarity between resumes and job descriptions.',
     tags: ['LangChain', 'NLP', 'Embeddings', 'Streamlit'],
     github: 'https://github.com/Artasam/Resume_Analyzer',
     impact: 'Automated HR Pipeline',
@@ -42,73 +46,73 @@ const projects = [
 
 export function Projects() {
   return (
-    <section id="projects" className="relative py-32 bg-[#09090b]">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 sm:mb-16 gap-4 sm:gap-6">
+    <section id="projects" className="relative py-24 sm:py-32 bg-[#f3f6f6] text-[#134143]">
+      <div className="max-w-[1264px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 sm:mb-16 gap-5">
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
+            initial={{ opacity: 0, x: -16 }}
             whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.5 }}
             viewport={{ once: true }}
             className="max-w-2xl"
           >
-            <h2 className="text-xs sm:text-sm font-semibold text-rose-500 uppercase tracking-wider mb-3 sm:mb-4">Selected Work</h2>
-            <h3 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white leading-tight">
-              Engineering solutions that <span className="text-zinc-500">scale.</span>
-            </h3>
+            <span className="ps-eyebrow text-[#46565b] block mb-3">Selected Work</span>
+            <h2 className="ps-section-title text-[#134143]">
+              Engineering solutions that <span className="text-[#0d77a9]">scale.</span>
+            </h2>
           </motion.div>
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
+
+          <motion.p
+            initial={{ opacity: 0, x: 16 }}
             whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.5 }}
             viewport={{ once: true }}
+            className="text-[15px] text-[#46565b] max-w-xs sm:text-right leading-relaxed"
           >
-            <p className="text-zinc-400 font-medium max-w-xs md:text-right">
-              A sample of 10+ projects across AI, MLOps, and scalable web architectures.
-            </p>
-          </motion.div>
+            A sample of 10+ projects across AI, MLOps, and scalable web architectures.
+          </motion.p>
         </div>
 
-        <div className="grid sm:grid-cols-2 gap-6 sm:gap-8">
+        <div className="grid md:grid-cols-2 gap-6 sm:gap-8">
           {projects.map((project, index) => (
-            <motion.div
+            <motion.article
               key={project.title}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
+              transition={{ duration: 0.45, delay: index * 0.08 }}
               viewport={{ once: true }}
-              className="group relative bg-[#0d0d12] border border-zinc-800 rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-10 hover:border-rose-600/50 transition-all flex flex-col"
+              className="group bg-white border border-[#cfd8da] rounded-[20px] p-7 sm:p-9 flex flex-col hover:border-[#0f8272] hover:shadow-[0_22px_48px_-24px_rgba(19,65,67,0.22)] transition-all"
             >
               {/* Card Header */}
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-4 mb-6 sm:mb-8">
-                <span className="text-xs font-semibold text-zinc-400 uppercase tracking-wider px-3 py-1 bg-zinc-900 border border-zinc-800 rounded-full w-fit">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-6">
+                <span className="ps-eyebrow px-3 py-1 bg-[#f3f6f6] border border-[#cfd8da] rounded-full text-[#46565b]">
                   {project.category}
                 </span>
-                <span className="text-xs font-mono text-zinc-400">{project.year}</span>
+                <span className="font-mono text-xs text-[#46565b]">{project.year}</span>
               </div>
 
               {/* Title */}
-              <h4 className="text-2xl sm:text-3xl font-bold text-white mb-4 sm:mb-6 group-hover:text-rose-500 transition-colors leading-tight">
+              <h3 className="ps-card-title text-[#134143] group-hover:text-[#0f8272] transition-colors mb-4">
                 {project.title}
-              </h4>
+              </h3>
 
               {/* Description */}
-              <p className="text-zinc-400 mb-6 sm:mb-8 leading-relaxed text-base sm:text-lg font-medium">
+              <p className="text-[16px] leading-[1.6] text-[#46565b] mb-6 flex-1">
                 {project.description}
               </p>
 
-              {/* Impact Tag */}
-              <div className="mb-8 flex items-center gap-2 text-rose-500 font-mono text-sm">
-                <TerminalIcon className="w-4 h-4" />
-                <span className="font-bold">_ {project.impact}</span>
+              {/* Impact Highlight */}
+              <div className="mb-6 inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#e4f4f1] border border-[#9be3d6] text-[#134143] font-mono text-xs font-semibold w-fit">
+                <span className="w-2 h-2 rounded-full bg-[#0f8272]" />
+                <span>{project.impact}</span>
               </div>
 
               {/* Tech Stack */}
-              <div className="mt-auto flex flex-wrap gap-2 mb-8">
+              <div className="flex flex-wrap gap-2 mb-6">
                 {project.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="px-3 py-1 text-xs font-semibold text-zinc-300 bg-zinc-900 border border-zinc-800 rounded-md tracking-wide"
+                    className="px-3 py-1 text-xs font-semibold text-[#1c5052] bg-[#f3f6f6] border border-[#cfd8da] rounded-md"
                   >
                     {tag}
                   </span>
@@ -116,59 +120,43 @@ export function Projects() {
               </div>
 
               {/* Action Link */}
-              <div className="pt-6 border-t border-zinc-800 flex items-center justify-between">
+              <div className="pt-5 border-t border-[#cfd8da] flex items-center justify-between">
                 <a
                   href={project.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm font-bold text-white hover:text-rose-500 transition-colors group/link"
+                  className="inline-flex items-center gap-2 text-sm font-bold text-[#134143] hover:text-[#0d77a9] transition-colors group/link"
                 >
-                  <Code2 className="w-4 h-4" />
-                  View Source Code
-                  <ArrowUpRight className="w-4 h-4 group-hover/link:translate-x-1 group-hover/link:-translate-y-1 transition-transform" />
+                  <Code2 className="w-4 h-4 text-[#0f8272]" />
+                  <span>View Source Code</span>
+                  <ArrowUpRight className="w-4 h-4 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform" />
                 </a>
               </div>
-            </motion.div>
+            </motion.article>
           ))}
         </div>
 
-        {/* Explore More */}
+        {/* Explore More CTA */}
         <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.2 }}
           viewport={{ once: true }}
-          className="text-center mt-20"
+          className="text-center mt-14 sm:mt-16"
         >
           <a
             href="https://github.com/Artasam"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Explore full portfolio on GitHub (opens in a new tab)"
-            className="inline-flex items-center gap-3 px-8 py-4 bg-white text-black font-bold text-sm rounded-full hover:bg-rose-600 hover:text-white transition-all shadow-2xl shadow-rose-600/10"
+            className="ps-action"
           >
+            <Github className="w-4 h-4" aria-hidden="true" />
             <span>Explore Full Portfolio</span>
-            <Github className="w-5 h-5" aria-hidden="true" />
+            <ArrowUpRight className="w-4 h-4" />
           </a>
         </motion.div>
       </div>
     </section>
-  );
-}
-
-function TerminalIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="3"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-    >
-      <polyline points="4 17 10 11 4 5" />
-      <line x1="12" y1="19" x2="20" y2="19" />
-    </svg>
   );
 }

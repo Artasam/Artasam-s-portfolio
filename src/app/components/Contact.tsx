@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { Mail, Linkedin, Github, Send, MessageSquare } from 'lucide-react';
+import { ArrowUpRight, Github, Linkedin, Mail, MessageSquare, Send } from 'lucide-react';
 import { useState } from 'react';
 
 const projectId = import.meta.env.VITE_SUPABASE_PROJECT_ID;
@@ -33,7 +33,7 @@ export function Contact() {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
-            'Authorization': `Bearer ${publicAnonKey}`,
+            Authorization: `Bearer ${publicAnonKey}`,
           },
           body: JSON.stringify(formData),
         }
@@ -48,7 +48,7 @@ export function Contact() {
       } else {
         setSubmitStatus('error');
       }
-    } catch (error) {
+    } catch {
       setSubmitStatus('error');
     } finally {
       setIsSubmitting(false);
@@ -56,108 +56,173 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="relative py-20 sm:py-32 bg-[#09090b]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="grid md:grid-cols-2 gap-8 md:gap-12 lg:gap-20">
-          {/* Left - Info */}
+    <section
+      id="contact"
+      className="relative py-24 sm:py-32 text-[#134143] rounded-t-[28px] overflow-hidden"
+      style={{
+        background:
+          'radial-gradient(ellipse 63% 42% at 50% 18%, #e4f4f1 0%, transparent 100%), #f3f6f6',
+      }}
+    >
+      {/* PractiScale Sweeping Teal-to-Blue Arc */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 1200 120"
+        fill="none"
+        className="pointer-events-none mx-auto mb-10 w-full max-w-4xl opacity-60"
+      >
+        <defs>
+          <linearGradient id="ps-contact-arc" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#0f8272" stopOpacity="0" />
+            <stop offset="50%" stopColor="#0f8272" stopOpacity="0.65" />
+            <stop offset="100%" stopColor="#0b6b98" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M 40 105 Q 600 10 1160 105"
+          stroke="url(#ps-contact-arc)"
+          strokeWidth="2"
+        />
+      </svg>
+
+      <div className="max-w-[1264px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
+        {/* Centered Header (PractiScale #apply style) */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55 }}
+          viewport={{ once: true }}
+          className="text-center max-w-3xl mx-auto mb-14 sm:mb-20"
+        >
+          <span className="ps-eyebrow text-[#46565b] block mb-3">Contact</span>
+          <h2 className="font-display font-semibold text-[36px] sm:text-[50px] lg:text-[58px] leading-[1.12] tracking-[-0.045em] text-[#134143]">
+            Let&apos;s build something{' '}
+            <span className="relative inline-block">
+              extraordinary.
+              <span
+                aria-hidden="true"
+                className="absolute left-0 right-0 -bottom-1 h-2.5 bg-[#9be3d6]/85 -z-10 rounded-full"
+              />
+            </span>
+          </h2>
+          <p className="mt-5 text-[17px] sm:text-[19px] text-[#46565b] leading-[1.6] max-w-2xl mx-auto">
+            Whether you have a specific project in mind or just want to explore how AI can
+            transform your business, I&apos;m here to help.
+          </p>
+        </motion.div>
+
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+          {/* Left - Direct Channels */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
+            initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.5 }}
             viewport={{ once: true }}
+            className="lg:col-span-5 flex flex-col gap-5"
           >
-            <h2 className="text-xs sm:text-sm font-semibold text-rose-500 uppercase tracking-wider mb-4 sm:mb-6">Contact</h2>
-            <h3 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white mb-6 sm:mb-10 leading-tight">
-              Let's build something <span className="text-zinc-500">extraordinary.</span>
-            </h3>
-            
-            <p className="text-base sm:text-lg text-zinc-400 mb-8 sm:mb-12 font-medium leading-relaxed max-w-lg">
-              Whether you have a specific project in mind or just want to explore how AI can transform your business, I'm here to help.
-            </p>
-
-            <div className="space-y-4 sm:space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 p-4 sm:p-6 bg-[#0d0d12] border border-zinc-800 rounded-xl sm:rounded-2xl group hover:border-rose-600/30 transition-all">
-                <div className="w-10 sm:w-12 h-10 sm:h-12 bg-rose-600/10 border border-rose-600/20 rounded-lg sm:rounded-xl flex items-center justify-center text-rose-500 group-hover:bg-rose-600 group-hover:text-white transition-all flex-shrink-0">
-                  <Mail className="w-5 h-5" />
-                </div>
-                <div className="min-w-0">
-                  <p className="text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-1">Email Me</p>
-                  <a href="mailto:artasambinrashid@gmail.com" className="text-base sm:text-lg font-bold text-white hover:text-rose-500 transition-colors break-all">
-                    artasambinrashid@gmail.com
-                  </a>
-                </div>
+            <div className="flex items-center gap-4 p-5 sm:p-6 bg-white border border-[#cfd8da] rounded-[20px] hover:border-[#0f8272] transition-colors">
+              <div className="w-12 h-12 bg-[#e4f4f1] border border-[#9be3d6] rounded-xl flex items-center justify-center text-[#0f8272] shrink-0">
+                <Mail className="w-5 h-5" />
               </div>
+              <div className="min-w-0">
+                <p className="ps-eyebrow text-[#46565b] mb-1">Email Me</p>
+                <a
+                  href="mailto:artasambinrashid@gmail.com"
+                  className="text-base sm:text-lg font-bold text-[#134143] hover:text-[#0d77a9] transition-colors break-all"
+                >
+                  artasambinrashid@gmail.com
+                </a>
+              </div>
+            </div>
 
-              <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 p-4 sm:p-6 bg-[#0d0d12] border border-zinc-800 rounded-xl sm:rounded-2xl group hover:border-rose-600/30 transition-all">
-                <div className="w-10 sm:w-12 h-10 sm:h-12 bg-rose-600/10 border border-rose-600/20 rounded-lg sm:rounded-xl flex items-center justify-center text-rose-500 group-hover:bg-rose-600 group-hover:text-white transition-all flex-shrink-0">
-                  <MessageSquare className="w-5 h-5" />
-                </div>
-                <div>
-                  <p className="text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-3 sm:mb-1">Social</p>
-                  <div className="flex gap-4">
-                    <a href="https://www.linkedin.com/in/artasam-bin-rashid-46258a315/" target="_blank" className="text-white hover:text-rose-500 transition-colors">
-                      <Linkedin className="w-5 h-5" />
-                    </a>
-                    <a href="https://github.com/Artasam" target="_blank" className="text-white hover:text-rose-500 transition-colors">
-                      <Github className="w-5 h-5" />
-                    </a>
-                  </div>
+            <div className="flex items-center gap-4 p-5 sm:p-6 bg-white border border-[#cfd8da] rounded-[20px] hover:border-[#0f8272] transition-colors">
+              <div className="w-12 h-12 bg-[#e4f4f1] border border-[#9be3d6] rounded-xl flex items-center justify-center text-[#0f8272] shrink-0">
+                <MessageSquare className="w-5 h-5" />
+              </div>
+              <div>
+                <p className="ps-eyebrow text-[#46565b] mb-2">Social</p>
+                <div className="flex flex-wrap gap-3">
+                  <a
+                    href="https://www.linkedin.com/in/artasam-bin-rashid-46258a315/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#f3f6f6] border border-[#cfd8da] text-xs font-bold text-[#134143] hover:border-[#0f8272] hover:text-[#0f8272] transition-colors"
+                  >
+                    <Linkedin className="w-4 h-4" />
+                    <span>LinkedIn</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                  <a
+                    href="https://github.com/Artasam"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#f3f6f6] border border-[#cfd8da] text-xs font-bold text-[#134143] hover:border-[#0f8272] hover:text-[#0f8272] transition-colors"
+                  >
+                    <Github className="w-4 h-4" />
+                    <span>GitHub</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
                 </div>
               </div>
             </div>
 
-            <div className="mt-8 sm:mt-12 p-6 sm:p-8 bg-rose-600 rounded-2xl sm:rounded-3xl relative overflow-hidden group">
+            <div className="mt-auto p-7 sm:p-8 bg-[#134143] text-white border border-[#3d7375] rounded-[20px] relative overflow-hidden">
               <div className="relative z-10">
-                <h4 className="text-lg sm:text-2xl font-black text-white mb-1 sm:mb-2">Ready for deployment?</h4>
-                <p className="text-sm sm:text-base text-rose-100 font-medium">Currently accepting high-impact AI/ML opportunities.</p>
+                <span className="ps-eyebrow text-[#9be3d6] block mb-2">Availability</span>
+                <h3 className="font-display font-semibold text-2xl text-white mb-2">
+                  Ready for deployment?
+                </h3>
+                <p className="text-sm sm:text-base text-[#bdd3d3] leading-relaxed">
+                  Currently accepting high-impact AI/ML opportunities.
+                </p>
               </div>
-              <div className="absolute -top-8 -right-8 sm:top-0 sm:right-0 p-6 sm:p-8 opacity-10 sm:opacity-20 group-hover:scale-110 transition-transform">
-                <Send className="w-16 sm:w-20 h-16 sm:h-20 text-white" />
+              <div className="absolute -bottom-3 -right-3 opacity-10 pointer-events-none">
+                <Send className="w-24 h-24 text-[#9be3d6]" />
               </div>
             </div>
           </motion.div>
 
           {/* Right - Form */}
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
+            initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
             viewport={{ once: true }}
-            className="bg-[#0d0d12] border border-zinc-800 rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-12"
+            className="lg:col-span-7 bg-white border border-[#cfd8da] rounded-[20px] p-6 sm:p-10 shadow-[0_22px_48px_-20px_rgba(20,40,42,0.14)]"
           >
-            <form onSubmit={handleSubmit} className="space-y-6 sm:space-y-8">
+            <form onSubmit={handleSubmit} className="space-y-6">
               <div className="space-y-2">
-                <label className="text-xs font-semibold text-zinc-400 tracking-wider ml-1">Full Name</label>
+                <label className="ps-eyebrow text-[#46565b] block">Full Name</label>
                 <input
                   type="text"
                   required
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full bg-zinc-900 border border-zinc-800 rounded-lg sm:rounded-xl px-4 sm:px-6 py-3 sm:py-4 text-white text-base focus:outline-none focus:border-rose-600 transition-colors placeholder:text-zinc-500"
+                  className="w-full bg-[#f3f6f6] border border-[#cfd8da] rounded-[12px] px-4 py-3.5 text-[#134143] text-base focus:outline-none focus:border-[#0f8272] focus:bg-white transition-colors placeholder:text-[#6f8287]"
                   placeholder="John Doe"
                 />
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-semibold text-zinc-400 tracking-wider ml-1">Email Address</label>
+                <label className="ps-eyebrow text-[#46565b] block">Email Address</label>
                 <input
                   type="email"
                   required
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="w-full bg-zinc-900 border border-zinc-800 rounded-lg sm:rounded-xl px-4 sm:px-6 py-3 sm:py-4 text-white text-base focus:outline-none focus:border-rose-600 transition-colors placeholder:text-zinc-500"
+                  className="w-full bg-[#f3f6f6] border border-[#cfd8da] rounded-[12px] px-4 py-3.5 text-[#134143] text-base focus:outline-none focus:border-[#0f8272] focus:bg-white transition-colors placeholder:text-[#6f8287]"
                   placeholder="john@example.com"
                 />
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-semibold text-zinc-400 tracking-wider ml-1">Message</label>
+                <label className="ps-eyebrow text-[#46565b] block">Message</label>
                 <textarea
                   required
                   rows={4}
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className="w-full bg-zinc-900 border border-zinc-800 rounded-lg sm:rounded-xl px-4 sm:px-6 py-3 sm:py-4 text-white text-base focus:outline-none focus:border-rose-600 transition-colors placeholder:text-zinc-500 resize-none"
+                  className="w-full bg-[#f3f6f6] border border-[#cfd8da] rounded-[12px] px-4 py-3.5 text-[#134143] text-base focus:outline-none focus:border-[#0f8272] focus:bg-white transition-colors placeholder:text-[#6f8287] resize-none"
                   placeholder="Tell me about your project or opportunity..."
                 />
               </div>
@@ -165,17 +230,21 @@ export function Contact() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full bg-white text-black font-bold tracking-wide py-4 sm:py-5 rounded-lg sm:rounded-xl hover:bg-rose-600 hover:text-white transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 sm:gap-3 text-sm sm:text-base min-h-12"
+                className="ps-action w-full disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                {isSubmitting ? 'Sending...' : 'Initialize Contact'}
-                <Send className="w-5 h-5" />
+                <span>{isSubmitting ? 'Sending...' : 'Initialize Contact'}</span>
+                <Send className="w-4 h-4" />
               </button>
 
               {submitStatus === 'success' && (
-                <p className="text-green-500 text-center font-bold text-xs sm:text-sm uppercase tracking-widest">✓ Transmission Received Successfully</p>
+                <p className="text-[#0f8272] text-center font-mono text-xs sm:text-sm uppercase tracking-widest">
+                  ✓ Transmission Received Successfully
+                </p>
               )}
               {submitStatus === 'error' && (
-                <p className="text-rose-500 text-center font-bold text-xs sm:text-sm uppercase tracking-widest">✗ System Error: Please try again</p>
+                <p className="text-rose-600 text-center font-mono text-xs sm:text-sm uppercase tracking-widest">
+                  ✗ System Error: Please try again
+                </p>
               )}
             </form>
           </motion.div>
