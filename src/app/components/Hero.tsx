@@ -8,7 +8,7 @@ import {
   Terminal as TerminalIcon,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import photo from '../../assets/photo.jpeg';
+import photo from '../../assets/photo.png';
 
 function TypewriterLine({
   text,
